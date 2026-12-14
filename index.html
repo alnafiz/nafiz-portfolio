@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>alnafiz. — Md. Abdullah Al Nafiz | Full-Stack & Applied AI</title>
+  <meta name="description" content="Portfolio of Md. Abdullah Al Nafiz (alnafiz). Final-year CSE undergrad (Data Science) at UIU building MERN stack web apps, Laravel platforms, and AI assistive hardware." />
+
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            accent: '#10B981',      // Emerald Green
+            warm: '#F59E0B',        // Warm Amber / Yellow
+            darkBg: '#070908',
+            darkCard: '#101412',
+            lightBg: '#F8FAFC',
+            lightCard: '#FFFFFF'
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Animated Engineering Grid */
+    .bg-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 50%, transparent 100%);
+    }
+
+    /* Animated Ambient Orbs */
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(25px, -20px) scale(1.06); }
+    }
+    .animate-orb {
+      animation: orbFloat 9s ease-in-out infinite;
+    }
+
+    /* Hero Entrance Animations */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-anim {
+      opacity: 0;
+      animation: slideUpFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .d-1 { animation-delay: 0.05s; }
+    .d-2 { animation-delay: 0.15s; }
+    .d-3 { animation-delay: 0.25s; }
+    .d-4 { animation-delay: 0.35s; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive Card Hover + Glow */
+    .clean-card {
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    @media (hover: hover) {
+      .clean-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(16, 185, 129, 0.45);
+        box-shadow: 0 18px 40px -15px rgba(16, 185, 129, 0.15);
+      }
+    }
+
+    /* Typing Cursor Blink */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 0.9s infinite;
+    }
+
+    /* Rotating Conic Border Glow behind Portrait */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .glow-ring::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 1.6rem;
+      background: conic-gradient(from 0deg, #10B981, transparent 40%, #F59E0B, transparent 80%, #10B981);
+      animation: spinSlow 8s linear infinite;
+      z-index: -1;
+      opacity: 0.65;
+    }
+
+    .tab-btn.active {
+      background-color: #10B981;
+      color: #070908;
+      border-color: #10B981;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-lightBg text-zinc-900 dark:bg-darkBg dark:text-zinc-100 font-sans selection:bg-accent selection:text-darkBg">
+
+  <!-- Ambient Animated Background -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="bg-grid absolute inset-0"></div>
+    <div class="animate-orb absolute -top-28 left-1/4 h-96 w-96 rounded-full bg-accent/15 blur-[120px]"></div>
+    <div class="animate-orb absolute top-40 right-1/4 h-80 w-80 rounded-full bg-warm/10 blur-[120px]" style="animation-delay: -4s;"></div>
+  </div>
+
+  <!-- ================= FLOATING NAVBAR ================= -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4">
+    <nav class="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-zinc-200/80 bg-white/80 px-5 py-3 shadow-lg backdrop-blur-md dark:border-zinc-800/80 dark:bg-darkCard/85">
+      <a href="#home" class="font-display text-lg font-bold tracking-tight flex items-center gap-1">
+        <span>alnafiz</span><span class="text-warm">.</span>
+      </a>
+
+      <ul class="hidden items-center gap-8 text-sm font-medium text-zinc-600 dark:text-zinc-400 md:flex">
+        <li><a href="#about" class="hover:text-accent transition-colors">About</a></li>
+        <li><a href="#projects" class="hover:text-accent transition-colors">Projects</a></li>
+        <li><a href="#research" class="hover:text-accent transition-colors">Research &amp; Awards</a></li>
+        <li><a href="#contact" class="hover:text-accent transition-colors">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggle" aria-label="Toggle Light/Dark Mode" title="Switch Theme"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-zinc-700 transition hover:border-warm hover:text-warm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+          <i id="themeIcon" class="fa-solid fa-sun text-sm"></i>
+        </button>
+
+        <a href="#contact" class="hidden rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 sm:inline-block">
+          Hire Me
+        </a>
+
+        <button id="mobileMenuBtn" aria-label="Menu" class="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 md:hidden">
+          <i class="fa-solid fa-bars text-sm"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="mx-auto mt-2 hidden max-w-5xl rounded-2xl border border-zinc-200 bg-white/95 p-4 shadow-xl backdrop-blur-md dark:border-zinc-800 dark:bg-darkCard/95 md:hidden">
+      <ul class="flex flex-col gap-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+        <li><a href="#about" class="mobile-link block py-1.5">About &amp; Education</a></li>
+        <li><a href="#projects" class="mobile-link block py-1.5">Projects</a></li>
+        <li><a href="#research" class="mobile-link block py-1.5">Research &amp; Awards</a></li>
+        <li><a href="#contact" class="mobile-link block py-1.5 text-accent font-semibold">Contact Me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="mx-auto flex min-h-screen max-w-5xl items-center px-5 pt-28 pb-16 sm:px-8">
+      <div class="grid w-full items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+
+        <!-- Left Narrative -->
+        <div>
+          <div class="hero-anim d-1 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1 font-mono text-xs text-emerald-700 dark:text-emerald-400">
+            <span class="h-2 w-2 rounded-full bg-warm animate-ping"></span>
+            <span>Open to SWE / Full-Stack Internships</span>
+          </div>
+
+          <p class="hero-anim d-1 mt-5 font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            Md. Abdullah Al Nafiz • UIU CSE (Data Science)
+          </p>
+
+          <h1 class="hero-anim d-2 font-display mt-2 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+            Building <span class="text-accent">AI-powered assistive tech</span> &amp; scalable <span class="text-warm">Full-Stack</span> apps.
+          </h1>
+
+          <div class="hero-anim d-3 mt-4 flex items-center gap-2 font-mono text-sm text-zinc-700 dark:text-zinc-300 sm:text-base">
+            <span class="text-warm">&gt;</span>
+            <span id="typedRole" class="font-semibold text-accent"></span>
+            <span class="cursor-blink text-warm font-bold">|</span>
+          </div>
+
+          <p class="hero-anim d-3 mt-4 max-w-lg text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+            Final-year CSE undergrad specializing in <strong class="text-zinc-900 dark:text-zinc-100">Data Science</strong> at United International University. From deploying vision models on <strong class="text-zinc-900 dark:text-zinc-100">NVIDIA Jetson</strong> to engineering secure <strong class="text-zinc-900 dark:text-zinc-100">MERN &amp; Laravel</strong> platforms, I turn research into real-world products.
+          </p>
+
+          <div class="hero-anim d-4 mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#projects" class="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-accent/20 transition hover:bg-emerald-400">
+              Explore Work <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+            <a href="Nafiz_MERN_Intern_CV.pdf" download class="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-800 transition hover:border-warm hover:text-warm dark:border-zinc-700 dark:bg-darkCard dark:text-zinc-200">
+              <i class="fa-solid fa-download text-warm"></i> Download CV
+            </a>
+          </div>
+
+          <div class="hero-anim d-4 mt-8 flex items-center gap-4 text-zinc-500 dark:text-zinc-400">
+            <a href="https://github.com/alnafiz" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-accent transition text-lg"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/md-abdullah-al-nafiz-786372264/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-accent transition text-lg"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="mailto:alnafiz000@gmail.com" aria-label="Email" class="hover:text-warm transition text-lg"><i class="fa-solid fa-envelope"></i></a>
+            <span class="h-4 w-px bg-zinc-300 dark:bg-zinc-800"></span>
+            <span class="font-mono text-xs">Dhaka, Bangladesh</span>
+          </div>
+        </div>
+
+        <!-- Right Portrait Card -->
+        <div class="hero-anim d-3 mx-auto w-full max-w-xs sm:max-w-sm">
+          <div id="tiltCard" class="glow-ring relative rounded-3xl bg-lightCard p-2.5 shadow-2xl dark:bg-darkCard transition-transform duration-200 ease-out">
+            <div class="relative aspect-[4/4.7] w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900">
+              <img id="profileImg" src="image.jpg" alt="Md. Abdullah Al Nafiz" class="h-full w-full object-cover object-top transition duration-500 hover:scale-105" />
+              
+              <div id="imgFallback" class="hidden h-full w-full flex-col items-center justify-center p-6 text-center">
+                <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-accent/40 bg-accent/10 font-display text-3xl font-bold text-accent">
+                  AN
+                </div>
+                <p class="mt-3 font-mono text-xs text-zinc-500">Copy <span class="text-warm font-semibold">image.jpg</span> into this folder</p>
+              </div>
+
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 pt-12 text-white">
+                <p class="font-display text-sm font-bold">Md. Abdullah Al Nafiz</p>
+                <p class="font-mono text-[11px] text-amber-400">MERN • Laravel • Edge AI</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= ABOUT, SKILLS & EDUCATION ================= -->
+    <section id="about" class="mx-auto max-w-5xl px-5 py-20 sm:px-8 border-t border-zinc-200/70 dark:border-zinc-800/70">
+      <div class="reveal">
+        <p class="font-mono text-xs uppercase tracking-widest text-warm">01 // Background</p>
+        <h2 class="font-display mt-2 text-3xl font-bold">About &amp; Technical Stack</h2>
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-12">
+        <!-- Story & Skills -->
+        <div class="reveal clean-card rounded-3xl border border-zinc-200 bg-lightCard p-6 sm:p-8 dark:border-zinc-800 dark:bg-darkCard lg:col-span-7">
+          <p class="leading-relaxed text-zinc-600 dark:text-zinc-400">
+            I’m a final-year Computer Science &amp; Engineering student majoring in <strong class="text-zinc-900 dark:text-zinc-100">Data Science</strong> at United International University. My engineering approach combines full-stack web architecture with practical machine learning and hardware prototyping.
+          </p>
+          <p class="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
+            Whether designing <strong class="text-accent">3NF normalized databases</strong>, securing <strong class="text-accent">JWT-authenticated REST APIs</strong>, or deploying real-time OCR and vision models on <strong class="text-warm">Raspberry Pi &amp; NVIDIA Jetson</strong>, I focus on building reliable systems end-to-end.
+          </p>
+
+          <div class="mt-6 space-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+            <div>
+              <p class="font-mono text-xs text-zinc-500 mb-2">FULL-STACK &amp; DATABASES</p>
+              <div class="flex flex-wrap gap-2 font-mono text-xs">
+                <span class="rounded-lg bg-emerald-500/10 px-3 py-1 text-emerald-700 dark:text-emerald-400">MongoDB</span>
+                <span class="rounded-lg bg-emerald-500/10 px-3 py-1 text-emerald-700 dark:text-emerald-400">Express.js</span>
+                <span class="rounded-lg bg-emerald-500/10 px-3 py-1 text-emerald-700 dark:text-emerald-400">React.js</span>
+                <span class="rounded-lg bg-emerald-500/10 px-3 py-1 text-emerald-700 dark:text-emerald-400">Node.js</span>
+                <span class="rounded-lg bg-zinc-100 px-3 py-1 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">PHP / Laravel</span>
+                <span class="rounded-lg bg-zinc-100 px-3 py-1 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">MySQL (3NF)</span>
+                <span class="rounded-lg bg-zinc-100 px-3 py-1 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">Tailwind CSS</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-mono text-xs text-zinc-500 mb-2">EDGE AI, HARDWARE &amp; TOOLS</p>
+              <div class="flex flex-wrap gap-2 font-mono text-xs">
+                <span class="rounded-lg bg-amber-500/10 px-3 py-1 text-amber-700 dark:text-amber-400">Python</span>
+                <span class="rounded-lg bg-amber-500/10 px-3 py-1 text-amber-700 dark:text-amber-400">NVIDIA Jetson Orin Nano</span>
+                <span class="rounded-lg bg-amber-500/10 px-3 py-1 text-amber-700 dark:text-amber-400">Raspberry Pi</span>
+                <span class="rounded-lg bg-zinc-100 px-3 py-1 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">Git &amp; GitHub</span>
+                <span class="rounded-lg bg-zinc-100 px-3 py-1 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">Postman</span>
+                <span class="rounded-lg bg-zinc-100 px-3 py-1 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">Linux (Ubuntu)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Timeline -->
+        <div class="reveal clean-card rounded-3xl border border-zinc-200 bg-lightCard p-6 sm:p-8 dark:border-zinc-800 dark:bg-darkCard lg:col-span-5">
+          <h3 class="font-display text-lg font-bold">Education</h3>
+          <div class="mt-6 space-y-6 border-l-2 border-zinc-200 pl-5 dark:border-zinc-800">
+            
+            <div class="relative">
+              <span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent"></span>
+              <p class="font-mono text-xs text-accent">Expected Feb 2027</p>
+              <h4 class="font-display mt-0.5 text-base font-bold">B.Sc. in CSE (Data Science)</h4>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">United International University (UIU)</p>
+              <p class="mt-1 font-mono text-xs text-zinc-500">CGPA: 2.97 / 4.00</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-warm"></span>
+              <p class="font-mono text-xs text-warm">2020</p>
+              <h4 class="font-display mt-0.5 text-base font-bold">Higher Secondary Certificate (HSC)</h4>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">Dhaka City College, Dhaka</p>
+              <p class="mt-1 font-mono text-xs text-zinc-500">GPA: 5.00 / 5.00 (Science)</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-zinc-400"></span>
+              <p class="font-mono text-xs text-zinc-500">2018</p>
+              <h4 class="font-display mt-0.5 text-base font-bold">Secondary School Certificate (SSC)</h4>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">Willes Little Flower School &amp; College</p>
+              <p class="mt-1 font-mono text-xs text-zinc-500">GPA: 5.00 / 5.00 (Science)</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS WITH FILTER TABS ================= -->
+    <section id="projects" class="mx-auto max-w-5xl px-5 py-20 sm:px-8 border-t border-zinc-200/70 dark:border-zinc-800/70">
+      <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-accent">02 // Selected Work</p>
+          <h2 class="font-display mt-2 text-3xl font-bold">Featured Projects</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <button class="tab-btn active rounded-full border border-zinc-300 px-4 py-1.5 transition dark:border-zinc-700" data-filter="all">All (4)</button>
+          <button class="tab-btn rounded-full border border-zinc-300 px-4 py-1.5 transition dark:border-zinc-700" data-filter="software">Full-Stack</button>
+          <button class="tab-btn rounded-full border border-zinc-300 px-4 py-1.5 transition dark:border-zinc-700" data-filter="hardware">Hardware &amp; AI</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="mt-10 grid gap-6 md:grid-cols-2"></div>
+    </section>
+
+    <!-- ================= RESEARCH, HONORS & LEETCODE ================= -->
+    <section id="research" class="mx-auto max-w-5xl px-5 py-20 sm:px-8 border-t border-zinc-200/70 dark:border-zinc-800/70">
+      <div class="reveal">
+        <p class="font-mono text-xs uppercase tracking-widest text-warm">03 // Milestones</p>
+        <h2 class="font-display mt-2 text-3xl font-bold">Research, Honors &amp; Problem Solving</h2>
+      </div>
+
+      <!-- Research Card -->
+      <div class="reveal clean-card mt-8 rounded-3xl border border-zinc-200 bg-lightCard p-6 sm:p-8 dark:border-zinc-800 dark:bg-darkCard">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="rounded-full bg-amber-500/10 px-3 py-1 font-mono text-xs font-medium text-amber-600 dark:text-amber-400">
+            ICEEICT 2027 (MIST) • Under Review
+          </span>
+          <span class="font-mono text-xs text-zinc-500">Co-Author</span>
+        </div>
+        <h3 class="font-display mt-3 text-xl font-bold">
+          Carbon-Aware Opportunistic Edge-Cloud Data Offloading for Energy-Harvesting IoT Networks
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          Proposed an opportunistic protocol batching non-critical IoT payloads for solar energy windows. Validated across <strong class="text-zinc-900 dark:text-zinc-100">405,184 simulation events (NREL data)</strong>, achieving <strong class="text-accent">99.95% lower grid energy</strong> vs. continuous polling with <strong class="text-warm">0% data loss</strong>.
+        </p>
+      </div>
+
+      <!-- Honors & LeetCode Grid -->
+      <div class="mt-6 grid gap-6 md:grid-cols-3">
+        <!-- Award 1 -->
+        <div class="reveal clean-card rounded-3xl border border-zinc-200 bg-lightCard p-6 dark:border-zinc-800 dark:bg-darkCard">
+          <div class="aspect-video w-full overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900 mb-4 flex items-center justify-center border border-zinc-200/60 dark:border-zinc-800">
+            <div class="text-center p-3">
+              <i class="fa-solid fa-trophy text-2xl text-warm"></i>
+              <p class="mt-1 font-mono text-[11px] text-zinc-500">Add MIST Robolution photo</p>
+            </div>
+          </div>
+          <p class="font-mono text-xs text-warm">2025 • National Champion</p>
+          <h4 class="font-display mt-1 text-base font-bold">MIST ROBOLUTION 2025</h4>
+          <p class="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+            1st Nationally in Poster Presentation (Robotics Research Showcase).
+          </p>
+        </div>
+
+        <!-- Award 2 -->
+        <div class="reveal clean-card rounded-3xl border border-zinc-200 bg-lightCard p-6 dark:border-zinc-800 dark:bg-darkCard">
+          <div class="aspect-video w-full overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900 mb-4 flex items-center justify-center border border-zinc-200/60 dark:border-zinc-800">
+            <div class="text-center p-3">
+              <i class="fa-solid fa-medal text-2xl text-accent"></i>
+              <p class="mt-1 font-mono text-[11px] text-zinc-500">Add UIU Project Show photo</p>
+            </div>
+          </div>
+          <p class="font-mono text-xs text-accent">3x Consecutive Winner</p>
+          <h4 class="font-display mt-1 text-base font-bold">UIU Project Shows</h4>
+          <p class="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+            1st Runners-Up across FYDP, Microprocessors, and Electronics categories.
+          </p>
+        </div>
+
+        <!-- LeetCode & Volunteering -->
+        <div class="reveal clean-card flex flex-col justify-between rounded-3xl border border-zinc-200 bg-lightCard p-6 dark:border-zinc-800 dark:bg-darkCard">
+          <div>
+            <p class="font-mono text-xs text-accent">DSA &amp; LEADERSHIP</p>
+            <h4 class="font-display mt-1 text-lg font-bold">LeetCode &amp; Community</h4>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Regularly solving algorithmic problems on LeetCode to sharpen data structures &amp; backend optimization.
+            </p>
+            <div class="mt-4 rounded-xl border border-zinc-200/80 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+              <p class="font-mono text-[11px] text-warm">VOLUNTEERING • MAY 2026</p>
+              <p class="mt-0.5 text-xs font-semibold">EO Bangladesh "Leading with AI"</p>
+              <p class="mt-1 text-[11px] text-zinc-600 dark:text-zinc-400">Assisted ~300 executives &amp; live AI workflow demos at Le Méridien Dhaka.</p>
+            </div>
+          </div>
+          <a href="https://leetcode.com/alnafiz" target="_blank" class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent hover:underline">
+            LeetCode Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="mx-auto max-w-5xl px-5 py-20 sm:px-8 border-t border-zinc-200/70 dark:border-zinc-800/70">
+      <div class="reveal text-center max-w-2xl mx-auto">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent">04 // Get In Touch</p>
+        <h2 class="font-display mt-2 text-3xl font-bold sm:text-4xl">Let’s build something meaningful.</h2>
+        <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 sm:text-base">
+          Open to Software Engineering / Full-Stack internships (full-time from Feb 2027) and freelance web projects.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="mailto:alnafiz000@gmail.com" class="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400">
+            <i class="fa-solid fa-envelope"></i> alnafiz000@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/md-abdullah-al-nafiz-786372264/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold transition hover:border-accent hover:text-accent dark:border-zinc-700 dark:bg-darkCard">
+            <i class="fa-brands fa-linkedin text-accent"></i> LinkedIn
+          </a>
+          <a href="tel:+8801922913665" class="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold transition hover:border-warm hover:text-warm dark:border-zinc-700 dark:bg-darkCard">
+            <i class="fa-solid fa-phone text-warm"></i> +880 1922-913665
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-zinc-200/70 py-8 text-center font-mono text-xs text-zinc-500 dark:border-zinc-800/70">
+    <p>© <span id="year"></span> alnafiz • Md. Abdullah Al Nafiz</p>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // 1. TYPING ANIMATION FOR HERO ROLES
+    const roles = [
+      "Full-Stack MERN & Laravel Developer",
+      "Applied AI & Assistive Tech Builder",
+      "Data Science Undergrad @ UIU"
+    ];
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    const typedEl = document.getElementById('typedRole');
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      typedEl.textContent = deleting ? current.slice(0, --charIdx) : current.slice(0, ++charIdx);
+      let speed = deleting ? 35 : 65;
+
+      if (!deleting && charIdx === current.length) {
+        speed = 1800;
+        deleting = true;
+      } else if (deleting && charIdx === 0) {
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        speed = 350;
+      }
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // 2. 3D TILT EFFECT ON PORTRAIT CARD (Desktop)
+    const tiltCard = document.getElementById('tiltCard');
+    if (window.matchMedia('(hover: hover)').matches && tiltCard) {
+      tiltCard.addEventListener('mousemove', (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltCard.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // 3. PROJECTS DATA & FILTERING
+    const PROJECTS = [
+      {
+        title: "Internship & Job Application Tracker",
+        type: "software",
+        date: "Nov 2026",
+        badge: "MERN Stack",
+        summary: "Built a secure REST API (JWT auth, bcrypt, per-user data isolation) on MongoDB Atlas with tested CRUD endpoints and a React + Tailwind analytics dashboard.",
+        tech: ["Node.js", "Express.js", "MongoDB Atlas", "JWT", "React", "Tailwind"],
+        github: "https://github.com/alnafiz",
+        live: ""
+      },
+      {
+        title: "UIU Campus Connect",
+        type: "software",
+        date: "May 2026",
+        badge: "Laravel MVC",
+        summary: "Full-stack student utility platform featuring a to-do tracker, class links, admin moderation, and unit-tested CGPA & tuition calculators (waivers, installments).",
+        tech: ["Laravel", "PHP", "MySQL", "Blade", "Tailwind CSS", "JavaScript"],
+        github: "https://github.com/alnafiz",
+        live: "https://github.com/alnafiz"
+      },
+      {
+        title: "Uni Ride: Ride-Sharing Database System",
+        type: "software",
+        date: "2026",
+        badge: "3NF MySQL + Firestore",
+        summary: "Designed a 3NF MySQL schema with fare-split stored procedures, CTE occupancy tracking, SQLi-safe PHP login (prepared statements), and live Firestore updates.",
+        tech: ["MySQL", "SQL", "PHP", "Firebase Firestore", "JavaScript"],
+        github: "https://github.com/alnafiz",
+        live: ""
+      },
+      {
+        title: "Portable Braille Printer",
+        type: "hardware",
+        date: "April 2025",
+        badge: "Raspberry Pi + OCR",
+        summary: "Battery-powered assistive hardware converting scanned text into A4 Braille embossings via Raspberry Pi, OCR, and custom 3D-printed electromechanical actuators.",
+        tech: ["Raspberry Pi", "Python", "OCR", "DRV8825", "NEMA 17", "3D Printing"],
+        github: "https://github.com/alnafiz",
+        live: ""
+      }
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.type === filter);
+      grid.innerHTML = filtered.map(p => `
+        <article class="clean-card flex flex-col justify-between rounded-3xl border border-zinc-200 bg-lightCard p-6 dark:border-zinc-800 dark:bg-darkCard">
+          <div>
+            <div class="flex items-center justify-between gap-2 font-mono text-xs">
+              <span class="rounded-full bg-emerald-500/10 px-3 py-1 text-emerald-700 dark:text-emerald-400">${p.badge}</span>
+              <span class="text-warm">${p.date}</span>
+            </div>
+            <h3 class="font-display mt-4 text-xl font-bold">${p.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">${p.summary}</p>
+            <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              ${p.tech.map(t => `<span class="rounded-md bg-zinc-100 px-2.5 py-1 text-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center gap-4 border-t border-zinc-200 pt-4 font-mono text-xs dark:border-zinc-800">
+            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-zinc-600 hover:text-accent dark:text-zinc-400 transition">
+              <i class="fa-brands fa-github"></i> GitHub Repo
+            </a>
+            ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-1.5 font-semibold text-warm hover:underline">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+    renderProjects();
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // 4. LIGHT / DARK MODE TOGGLE
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const html = document.documentElement;
+
+    function syncIcon() {
+      themeIcon.className = html.classList.contains('dark') ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+    }
+    syncIcon();
+
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+      syncIcon();
+    });
+
+    // 5. MOBILE MENU & IMAGE FALLBACK
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    const profileImg = document.getElementById('profileImg');
+    const imgFallback = document.getElementById('imgFallback');
+    function showFallback() {
+      profileImg.classList.add('hidden');
+      imgFallback.classList.remove('hidden');
+      imgFallback.classList.add('flex');
+    }
+    profileImg.addEventListener('error', showFallback);
+    if (profileImg.complete && profileImg.naturalWidth === 0) showFallback();
+
+    // 6. SCROLL REVEAL
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
