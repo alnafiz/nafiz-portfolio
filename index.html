@@ -375,34 +375,58 @@
       </div>
 
       <div class="mt-6 grid gap-6 md:grid-cols-3">
-        <div class="reveal clean-card min-w-0 rounded-3xl border border-zinc-200 bg-lightCard p-5 sm:p-6 dark:border-zinc-800 dark:bg-darkCard">
-          <div class="aspect-video w-full overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900 mb-4 flex items-center justify-center border border-zinc-200/60 dark:border-zinc-800">
-            <div class="text-center p-3">
-              <i class="fa-solid fa-trophy text-2xl text-warm"></i>
-              <p class="mt-1 font-mono text-[11px] text-zinc-500">Add MIST Robolution photo</p>
+        <!-- MIST Robolution Card -->
+        <div class="reveal clean-card min-w-0 flex flex-col justify-between rounded-3xl border border-zinc-200 bg-lightCard p-5 sm:p-6 dark:border-zinc-800 dark:bg-darkCard">
+          <div>
+            <div onclick="openGalleryModal(MIST_GALLERY, 0)" class="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900 mb-4 border border-zinc-200/60 dark:border-zinc-800">
+              <img src="assets/awards/mist-robolution.jpg" alt="MIST ROBOLUTION 2025 Champion" class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
+              <span class="absolute bottom-2.5 right-2.5 rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-sm">
+                <i class="fa-solid fa-expand mr-1 text-warm"></i> View Photo
+              </span>
             </div>
+            <p class="font-mono text-xs text-warm">2025 • National Champion</p>
+            <h4 class="font-display mt-1 text-base font-bold">MIST ROBOLUTION 2025</h4>
+            <p class="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+              1st Nationally in Poster Presentation (Robotics Research Showcase).
+            </p>
           </div>
-          <p class="font-mono text-xs text-warm">2025 • National Champion</p>
-          <h4 class="font-display mt-1 text-base font-bold">MIST ROBOLUTION 2025</h4>
-          <p class="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-            1st Nationally in Poster Presentation (Robotics Research Showcase).
-          </p>
         </div>
 
-        <div class="reveal clean-card min-w-0 rounded-3xl border border-zinc-200 bg-lightCard p-5 sm:p-6 dark:border-zinc-800 dark:bg-darkCard">
-          <div class="aspect-video w-full overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900 mb-4 flex items-center justify-center border border-zinc-200/60 dark:border-zinc-800">
-            <div class="text-center p-3">
-              <i class="fa-solid fa-medal text-2xl text-accent"></i>
-              <p class="mt-1 font-mono text-[11px] text-zinc-500">Add UIU Project Show photo</p>
+        <!-- UIU Project Shows Auto-Sliding Card (5 Photos, 1.5s interval) -->
+        <div id="uiuAwardCard" class="reveal clean-card min-w-0 flex flex-col justify-between rounded-3xl border border-zinc-200 bg-lightCard p-5 sm:p-6 dark:border-zinc-800 dark:bg-darkCard">
+          <div>
+            <div class="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900 mb-4 border border-zinc-200/60 dark:border-zinc-800">
+              <img id="uiuShowImg" onclick="openGalleryModal(UIU_SHOW_GALLERY, currentUiuIdx)" src="assets/awards/uiu-electronics.jpg" alt="UIU Project Show Award" class="h-full w-full cursor-pointer object-cover object-center transition-all duration-300 group-hover:scale-105" />
+
+              <!-- Prev / Next Controls -->
+              <button type="button" onclick="stepUiuSlide(-1, event)" aria-label="Previous Award Photo" class="absolute left-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur-sm transition hover:bg-accent hover:text-zinc-950">
+                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+              </button>
+              <button type="button" onclick="stepUiuSlide(1, event)" aria-label="Next Award Photo" class="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur-sm transition hover:bg-accent hover:text-zinc-950">
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+              </button>
+
+              <!-- Dynamic Category Badge -->
+              <span id="uiuShowTag" class="absolute top-2.5 left-2.5 rounded-full bg-black/75 px-2.5 py-0.5 font-mono text-[10px] text-emerald-400 backdrop-blur-sm">
+                Electronics (1/5)
+              </span>
+              <button type="button" onclick="openGalleryModal(UIU_SHOW_GALLERY, currentUiuIdx)" class="absolute bottom-2.5 right-2.5 rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-sm hover:text-accent">
+                <i class="fa-solid fa-expand mr-1 text-accent"></i> Expand
+              </button>
             </div>
+
+            <!-- Slide Dots -->
+            <div id="uiuDots" class="mb-3 flex items-center justify-center gap-1.5"></div>
+
+            <p class="font-mono text-xs text-accent">3x Consecutive Winner</p>
+            <h4 class="font-display mt-1 text-base font-bold">UIU Project Shows</h4>
+            <p class="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+              1st Runners-Up across Electronics, Microprocessors, and FYDP categories.
+            </p>
           </div>
-          <p class="font-mono text-xs text-accent">3x Consecutive Winner</p>
-          <h4 class="font-display mt-1 text-base font-bold">UIU Project Shows</h4>
-          <p class="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-            1st Runners-Up across FYDP, Microprocessors, and Electronics categories.
-          </p>
         </div>
 
+        <!-- LeetCode & Volunteering Card -->
         <div class="reveal clean-card min-w-0 flex flex-col justify-between rounded-3xl border border-zinc-200 bg-lightCard p-5 sm:p-6 dark:border-zinc-800 dark:bg-darkCard">
           <div>
             <p class="font-mono text-xs text-accent">DSA &amp; LEADERSHIP</p>
@@ -452,10 +476,10 @@
     <p>© <span id="year"></span> alnafiz • Md. Abdullah Al Nafiz</p>
   </footer>
 
-  <!-- ================= PROJECT DETAILS MODAL ================= -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+  <!-- ================= PROJECT & PHOTO MODAL ================= -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
     <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-zinc-200 bg-lightCard p-5 sm:p-8 shadow-2xl dark:border-zinc-800 dark:bg-darkCard">
-      <button id="closeModalBtn" aria-label="Close Modal" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-zinc-700 transition hover:border-warm hover:text-warm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+      <button id="closeModalBtn" aria-label="Close Modal" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-zinc-700 transition hover:border-warm hover:text-warm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -505,7 +529,114 @@
       });
     }
 
-    // 3. PROJECTS DATA, FILTERING & MODAL
+    // 3. AWARDS GALLERIES & AUTO-SLIDING CAROUSEL (1.5s)
+    const MIST_GALLERY = [
+      {
+        src: "assets/awards/mist-robolution.jpg",
+        tag: "National Champion",
+        title: "MIST ROBOLUTION 2025 — Poster Competition Champion",
+        subtitle: "1st Nationally in Poster Presentation (Robotics Research Showcase)"
+      }
+    ];
+
+    const UIU_SHOW_GALLERY = [
+      {
+        src: "assets/awards/uiu-electronics.jpg",
+        tag: "Electronics (1/5)",
+        title: "UIU Electronics Project Show — 1st Runners-Up",
+        subtitle: "Portable Braille Printer (V1): English text-to-Braille conversion and A4 embossing via Raspberry Pi"
+      },
+      {
+        src: "assets/awards/uiu-micro-1.jpg",
+        tag: "Microprocessors (2/5)",
+        title: "UIU Microprocessors Project Show — 1st Runners-Up",
+        subtitle: "Portable Braille Printer (V2): Upgraded with Pi Camera OCR for handwritten notes, Web Platform, and Bluetooth/Wi-Fi PDF embossing"
+      },
+      {
+        src: "assets/awards/uiu-micro-2.jpg",
+        tag: "Microprocessors (3/5)",
+        title: "UIU Microprocessors Project Show — Hardware & Team Showcase",
+        subtitle: "Live demonstration of wireless PDF-to-Braille embossing and handwritten OCR conversion"
+      },
+      {
+        src: "assets/awards/uiu-fydp-1.jpg",
+        tag: "FYDP Show (4/5)",
+        title: "UIU FYDP Project Show — 1st Runners-Up",
+        subtitle: "Final Year Design Project showcase recognition at United International University"
+      },
+      {
+        src: "assets/awards/uiu-fydp-2.jpg",
+        tag: "FYDP Show (5/5)",
+        title: "UIU FYDP Project Show — Award Ceremony",
+        subtitle: "3rd consecutive 1st Runners-Up podium finish across UIU Project Shows"
+      }
+    ];
+
+    let currentUiuIdx = 0;
+    let uiuAutoTimer = null;
+    const uiuShowImg = document.getElementById('uiuShowImg');
+    const uiuShowTag = document.getElementById('uiuShowTag');
+    const uiuDots = document.getElementById('uiuDots');
+    const uiuAwardCard = document.getElementById('uiuAwardCard');
+
+    function renderUiuCarousel() {
+      const item = UIU_SHOW_GALLERY[currentUiuIdx];
+      uiuShowImg.src = item.src;
+      uiuShowTag.textContent = item.tag;
+      uiuDots.innerHTML = UIU_SHOW_GALLERY.map((_, idx) => `
+        <button type="button" onclick="setUiuSlide(${idx})" aria-label="Photo ${idx + 1}"
+          class="h-1.5 rounded-full transition-all ${idx === currentUiuIdx ? 'w-5 bg-accent' : 'w-1.5 bg-zinc-400/50 hover:bg-zinc-400'}">
+        </button>
+      `).join('');
+    }
+
+    function changeUiuSlide(newIdx) {
+      uiuShowImg.style.opacity = '0.35';
+      setTimeout(() => {
+        currentUiuIdx = newIdx;
+        renderUiuCarousel();
+        uiuShowImg.style.opacity = '1';
+      }, 120);
+    }
+
+    function startUiuAutoPlay() {
+      stopUiuAutoPlay();
+      uiuAutoTimer = setInterval(() => {
+        const nextIdx = (currentUiuIdx + 1) % UIU_SHOW_GALLERY.length;
+        changeUiuSlide(nextIdx);
+      }, 1500);
+    }
+
+    function stopUiuAutoPlay() {
+      if (uiuAutoTimer) {
+        clearInterval(uiuAutoTimer);
+        uiuAutoTimer = null;
+      }
+    }
+
+    function stepUiuSlide(dir, e) {
+      if (e) e.stopPropagation();
+      const nextIdx = (currentUiuIdx + dir + UIU_SHOW_GALLERY.length) % UIU_SHOW_GALLERY.length;
+      changeUiuSlide(nextIdx);
+      startUiuAutoPlay();
+    }
+
+    function setUiuSlide(idx) {
+      changeUiuSlide(idx);
+      startUiuAutoPlay();
+    }
+
+    // Initialize first slide and start 1.5s auto-play immediately
+    renderUiuCarousel();
+    startUiuAutoPlay();
+
+    // Pause when hovering over the card so user can inspect the photo, resume on leave
+    if (uiuAwardCard) {
+      uiuAwardCard.addEventListener('mouseenter', stopUiuAutoPlay);
+      uiuAwardCard.addEventListener('mouseleave', startUiuAutoPlay);
+    }
+
+    // 4. PROJECTS DATA, FILTERING & MODAL
     const PROJECTS = [
       {
         id: "campus-connect",
@@ -574,13 +705,13 @@
         badge: "Raspberry Pi + OCR",
         role: "Embedded Systems & Hardware Lead",
         image: "",
-        summary: "Battery-powered assistive hardware converting scanned text into A4 Braille embossings via Raspberry Pi, OCR, and custom 3D-printed electromechanical actuators.",
+        summary: "Battery-powered assistive hardware evolved across two award-winning iterations: converting typed text, handwritten Pi Camera scans, and wireless PDF transfers into tactile A4 Braille embossings.",
         highlights: [
-          "Engineered a low-cost, battery-powered Braille embosser converting printed text into tactile A4 Braille via Raspberry Pi and OCR.",
-          "Controlled NEMA 17 stepper motors with DRV8825 drivers, IR sensors, and custom 3D-printed mechanical assemblies.",
+          "V1 (Electronics Project Show — 1st Runners-Up): Built core Raspberry Pi + DRV8825 + NEMA 17 embossing engine converting English text inputs into A4 Braille.",
+          "V2 (Microprocessors Project Show — 1st Runners-Up): Added Pi Camera OCR to scan handwritten notes, a dedicated Web Platform for live English-to-Braille conversion, and Bluetooth / local Wi-Fi PDF transfer from smartphones.",
           "National Champion at MIST ROBOLUTION 2025 Poster Presentation."
         ],
-        tech: ["Raspberry Pi", "Python", "OCR", "DRV8825", "NEMA 17", "3D Printing"],
+        tech: ["Raspberry Pi", "Python", "Pi Camera OCR", "Web Platform", "Bluetooth / Wi-Fi", "DRV8825", "NEMA 17"],
         planningTools: [],
         github: "https://github.com/alnafiz/Portable-Braille-Printer-",
         live: ""
@@ -592,7 +723,60 @@
     const modalContent = document.getElementById('modalContent');
     const closeModalBtn = document.getElementById('closeModalBtn');
 
+    let activeGallery = null;
+    let activeGalleryIdx = 0;
+
+    function openGalleryModal(galleryArray, startIndex = 0) {
+      activeGallery = galleryArray;
+      activeGalleryIdx = startIndex;
+      renderGalleryModal();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function stepModalGallery(dir) {
+      if (!activeGallery) return;
+      activeGalleryIdx = (activeGalleryIdx + dir + activeGallery.length) % activeGallery.length;
+      renderGalleryModal();
+    }
+
+    function renderGalleryModal() {
+      const item = activeGallery[activeGalleryIdx];
+      const hasMultiple = activeGallery.length > 1;
+      modalContent.innerHTML = `
+        <div class="pr-8">
+          <span class="rounded-full bg-amber-500/10 px-3 py-1 font-mono text-xs text-warm">${item.tag}</span>
+          <h3 class="font-display mt-3 text-xl sm:text-2xl font-bold">${item.title}</h3>
+          <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${item.subtitle}</p>
+        </div>
+
+        <div class="relative mt-4 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+          <img src="${item.src}" alt="${item.title}" class="w-full max-h-[65vh] object-contain mx-auto" />
+          ${hasMultiple ? `
+            <button type="button" onclick="stepModalGallery(-1)" aria-label="Previous" class="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white hover:bg-accent hover:text-zinc-950 transition">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button type="button" onclick="stepModalGallery(1)" aria-label="Next" class="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white hover:bg-accent hover:text-zinc-950 transition">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          ` : ''}
+        </div>
+
+        ${hasMultiple ? `
+          <div class="mt-4 flex items-center justify-center gap-2">
+            ${activeGallery.map((g, idx) => `
+              <button type="button" onclick="activeGalleryIdx=${idx}; renderGalleryModal();"
+                class="h-2 rounded-full transition-all ${idx === activeGalleryIdx ? 'w-6 bg-accent' : 'w-2 bg-zinc-400/50 hover:bg-zinc-400'}">
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
     function openProjectModal(projectId) {
+      activeGallery = null;
       const p = PROJECTS.find(item => item.id === projectId);
       if (!p) return;
 
@@ -645,6 +829,7 @@
     }
 
     function closeProjectModal() {
+      activeGallery = null;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
@@ -655,7 +840,10 @@
       if (e.target === modal) closeProjectModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProjectModal();
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeProjectModal();
+      if (activeGallery && e.key === 'ArrowRight') stepModalGallery(1);
+      if (activeGallery && e.key === 'ArrowLeft') stepModalGallery(-1);
     });
 
     function renderProjects(filter = 'all') {
@@ -711,7 +899,7 @@
       });
     });
 
-    // 4. LIGHT / DARK MODE TOGGLE
+    // 5. LIGHT / DARK MODE TOGGLE
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
     const html = document.documentElement;
@@ -727,7 +915,7 @@
       syncIcon();
     });
 
-    // 5. MOBILE MENU & IMAGE FALLBACK
+    // 6. MOBILE MENU & IMAGE FALLBACK
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
@@ -743,7 +931,7 @@
     profileImg.addEventListener('error', showFallback);
     if (profileImg.complete && profileImg.naturalWidth === 0) showFallback();
 
-    // 6. SCROLL REVEAL
+    // 7. SCROLL REVEAL
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
