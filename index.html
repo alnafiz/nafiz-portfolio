@@ -187,11 +187,10 @@
 
   <main class="relative z-10 w-full overflow-x-hidden">
 
-    <!-- ================= HERO SECTION (Mobile-Fixed Height & Width) ================= -->
+    <!-- ================= HERO SECTION ================= -->
     <section id="home" class="mx-auto flex min-h-[100svh] max-w-5xl items-center px-4 sm:px-8 pt-24 pb-14 sm:pt-28 sm:pb-16">
       <div class="grid w-full items-center gap-10 lg:gap-12 lg:grid-cols-[1.2fr_0.8fr]">
 
-        <!-- Left Narrative (min-w-0 prevents horizontal blowout on mobile) -->
         <div class="min-w-0">
           <div class="hero-anim d-1 inline-flex max-w-full items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[11px] sm:text-xs text-emerald-700 dark:text-emerald-400">
             <span class="h-2 w-2 shrink-0 rounded-full bg-warm animate-ping"></span>
@@ -206,7 +205,6 @@
             Building <span class="text-accent">AI-powered assistive tech</span> &amp; scalable <span class="text-warm">Full-Stack</span> apps.
           </h1>
 
-          <!-- Fixed-Height Wrapper (min-h-[3.2rem]) prevents layout shaking when typing wraps on mobile -->
           <div class="hero-anim d-3 mt-4 min-h-[3.2rem] sm:min-h-[1.75rem] flex items-start sm:items-center gap-2 font-mono text-xs sm:text-base text-zinc-700 dark:text-zinc-300">
             <span class="text-warm shrink-0">&gt;</span>
             <p class="break-words">
@@ -236,7 +234,6 @@
           </div>
         </div>
 
-        <!-- Right Portrait Card -->
         <div class="hero-anim d-3 mx-auto w-full max-w-[280px] sm:max-w-sm">
           <div id="tiltCard" class="glow-ring relative rounded-3xl bg-lightCard p-2.5 shadow-2xl dark:bg-darkCard transition-transform duration-200 ease-out">
             <div class="relative aspect-[4/4.7] w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900">
@@ -337,7 +334,7 @@
       </div>
     </section>
 
-    <!-- ================= PROJECTS WITH FILTER TABS ================= -->
+    <!-- ================= PROJECTS WITH FILTER TABS & MODAL ================= -->
     <section id="projects" class="mx-auto max-w-5xl px-4 sm:px-8 py-16 sm:py-20 border-t border-zinc-200/70 dark:border-zinc-800/70">
       <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
@@ -419,7 +416,7 @@
               <p class="mt-1 text-[11px] text-zinc-600 dark:text-zinc-400">Assisted ~300 executives &amp; live AI workflow demos at Le Méridien Dhaka.</p>
             </div>
           </div>
-          <a href="https://leetcode.com/alnafiz" target="_blank" class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent hover:underline">
+          <a href="https://leetcode.com/alnafiz" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent hover:underline">
             LeetCode Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
           </a>
         </div>
@@ -454,6 +451,17 @@
   <footer class="border-t border-zinc-200/70 py-8 text-center font-mono text-xs text-zinc-500 dark:border-zinc-800/70">
     <p>© <span id="year"></span> alnafiz • Md. Abdullah Al Nafiz</p>
   </footer>
+
+  <!-- ================= PROJECT DETAILS MODAL ================= -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-zinc-200 bg-lightCard p-5 sm:p-8 shadow-2xl dark:border-zinc-800 dark:bg-darkCard">
+      <button id="closeModalBtn" aria-label="Close Modal" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-zinc-700 transition hover:border-warm hover:text-warm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="modalContent"></div>
+    </div>
+  </div>
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
@@ -497,72 +505,198 @@
       });
     }
 
-    // 3. PROJECTS DATA & FILTERING
+    // 3. PROJECTS DATA, FILTERING & MODAL
     const PROJECTS = [
       {
+        id: "campus-connect",
+        title: "UIU Campus Connect",
+        type: "software",
+        date: "May 2026",
+        badge: "Laravel Full-Stack",
+        role: "Co-Developer (SRS/UI Planning & Full-Stack Web Development)",
+        image: "assets/projects/campus-connect.png",
+        summary: "Co-developed a centralized academic & student utility web platform for United International University (UIU) students, streamlining daily course planning, GPA projections, and trimester fee calculations in one workspace.",
+        highlights: [
+          "Centralized student utility platform engineered to solve everyday academic planning and resource discovery tasks for UIU students.",
+          "CGPA Calculator with course retake logic so students can accurately simulate and project GPA/CGPA changes.",
+          "Tuition Fee Estimator to calculate trimester costs transparently across credits, waivers, and installments.",
+          "Section Planner and Question Bank to streamline course registration and exam preparation.",
+          "Collaborated across SRS & system architecture planning (Figma, Mermaid.io) and Laravel full-stack implementation."
+        ],
+        tech: ["Laravel", "PHP", "Tailwind CSS", "JavaScript", "MySQL"],
+        planningTools: ["Figma", "Mermaid.io"],
+        github: "https://github.com/Zman008/CampusConnect",
+        live: "https://campusconnect-0zxp.onrender.com"
+      },
+      {
+        id: "jobtracker",
         title: "Internship & Job Application Tracker",
         type: "software",
         date: "Nov 2026",
         badge: "MERN Stack",
+        role: "Full-Stack Developer",
+        image: "",
         summary: "Built a secure REST API (JWT auth, bcrypt, per-user data isolation) on MongoDB Atlas with tested CRUD endpoints and a React + Tailwind analytics dashboard.",
-        tech: ["Node.js", "Express.js", "MongoDB Atlas", "JWT", "React", "Tailwind"],
-        github: "https://github.com/alnafiz",
+        highlights: [
+          "Engineered JWT authentication with bcrypt password hashing and strict per-user data isolation on MongoDB Atlas.",
+          "Built and tested full CRUD REST endpoints for tracking application stages, deadlines, and interview notes.",
+          "Developed a responsive React + Tailwind CSS dashboard for real-time pipeline visibility."
+        ],
+        tech: ["Node.js", "Express.js", "MongoDB Atlas", "JWT", "React", "Tailwind CSS"],
+        planningTools: [],
+        github: "https://github.com/alnafiz/jobtracker",
         live: ""
       },
       {
-        title: "UIU Campus Connect",
-        type: "software",
-        date: "May 2026",
-        badge: "Laravel MVC",
-        summary: "Full-stack student utility platform featuring a to-do tracker, class links, admin moderation, and unit-tested CGPA & tuition calculators (waivers, installments).",
-        tech: ["Laravel", "PHP", "MySQL", "Blade", "Tailwind CSS", "JavaScript"],
-        github: "https://github.com/alnafiz",
-        live: "https://github.com/alnafiz"
-      },
-      {
+        id: "uniride",
         title: "Uni Ride: Ride-Sharing Database System",
         type: "software",
-        date: "2026",
+        date: "April 2025",
         badge: "3NF MySQL + Firestore",
+        role: "Database & Backend Developer",
+        image: "",
         summary: "Designed a 3NF MySQL schema with fare-split stored procedures, CTE occupancy tracking, SQLi-safe PHP login (prepared statements), and live Firestore updates.",
+        highlights: [
+          "Normalized relational database schema to Third Normal Form (3NF) with stored procedures for automated fare splitting.",
+          "Implemented Common Table Expressions (CTEs) for real-time seat occupancy analytics.",
+          "Secured authentication against SQL injection using PHP prepared statements alongside Firebase Firestore live updates."
+        ],
         tech: ["MySQL", "SQL", "PHP", "Firebase Firestore", "JavaScript"],
-        github: "https://github.com/alnafiz",
+        planningTools: [],
+        github: "https://github.com/alnafiz/Uni-Ride-RDBMS",
         live: ""
       },
       {
+        id: "braille",
         title: "Portable Braille Printer",
         type: "hardware",
         date: "April 2025",
         badge: "Raspberry Pi + OCR",
+        role: "Embedded Systems & Hardware Lead",
+        image: "",
         summary: "Battery-powered assistive hardware converting scanned text into A4 Braille embossings via Raspberry Pi, OCR, and custom 3D-printed electromechanical actuators.",
+        highlights: [
+          "Engineered a low-cost, battery-powered Braille embosser converting printed text into tactile A4 Braille via Raspberry Pi and OCR.",
+          "Controlled NEMA 17 stepper motors with DRV8825 drivers, IR sensors, and custom 3D-printed mechanical assemblies.",
+          "National Champion at MIST ROBOLUTION 2025 Poster Presentation."
+        ],
         tech: ["Raspberry Pi", "Python", "OCR", "DRV8825", "NEMA 17", "3D Printing"],
-        github: "https://github.com/alnafiz",
+        planningTools: [],
+        github: "https://github.com/alnafiz/Portable-Braille-Printer-",
         live: ""
       }
     ];
 
     const grid = document.getElementById('projectsGrid');
+    const modal = document.getElementById('projectModal');
+    const modalContent = document.getElementById('modalContent');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openProjectModal(projectId) {
+      const p = PROJECTS.find(item => item.id === projectId);
+      if (!p) return;
+
+      modalContent.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs pr-8">
+          <span class="rounded-full bg-emerald-500/10 px-3 py-1 text-emerald-700 dark:text-emerald-400">${p.badge}</span>
+          <span class="text-warm">${p.date}</span>
+        </div>
+        <h3 class="font-display mt-3 text-2xl font-bold">${p.title}</h3>
+        <p class="mt-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">${p.role}</p>
+
+        ${p.image ? `
+          <div class="mt-4 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+            <img src="${p.image}" alt="${p.title} Screenshot" class="w-full max-h-72 object-cover object-top" onerror="this.parentElement.style.display='none'" />
+          </div>
+        ` : ''}
+
+        <p class="mt-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">${p.summary}</p>
+
+        <h4 class="font-display mt-5 text-sm font-bold uppercase tracking-wider text-accent">Key Engineering Highlights</h4>
+        <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+          ${p.highlights.map(item => `
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-circle-check mt-1 text-accent text-xs shrink-0"></i>
+              <span>${item}</span>
+            </li>
+          `).join('')}
+        </ul>
+
+        <div class="mt-5 flex flex-wrap gap-1.5 font-mono text-[11px]">
+          ${p.tech.map(t => `<span class="rounded-md bg-emerald-500/10 px-2.5 py-1 text-emerald-700 dark:text-emerald-400">${t}</span>`).join('')}
+          ${p.planningTools.map(pt => `<span class="rounded-md bg-amber-500/10 px-2.5 py-1 text-amber-700 dark:text-amber-400">${pt}</span>`).join('')}
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-zinc-200 pt-5 font-mono text-xs dark:border-zinc-800">
+          ${p.live ? `
+            <a href="${p.live}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-zinc-950 transition hover:bg-emerald-400">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+            </a>
+          ` : ''}
+          <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 font-semibold text-zinc-800 transition hover:border-accent hover:text-accent dark:border-zinc-700 dark:text-zinc-200">
+            <i class="fa-brands fa-github"></i> GitHub Repository
+          </a>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProjectModal();
+    });
+
     function renderProjects(filter = 'all') {
       const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.type === filter);
       grid.innerHTML = filtered.map(p => `
         <article class="clean-card min-w-0 flex flex-col justify-between rounded-3xl border border-zinc-200 bg-lightCard p-5 sm:p-6 dark:border-zinc-800 dark:bg-darkCard">
           <div>
+            ${p.image ? `
+              <div onclick="openProjectModal('${p.id}')" class="group relative mb-4 aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+                <img src="${p.image}" alt="${p.title} Preview" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" onerror="this.parentElement.style.display='none'" />
+                <span class="absolute bottom-2.5 right-2.5 rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-sm">
+                  <i class="fa-solid fa-expand mr-1 text-accent"></i> Details
+                </span>
+              </div>
+            ` : ''}
+
             <div class="flex items-center justify-between gap-2 font-mono text-xs">
               <span class="rounded-full bg-emerald-500/10 px-3 py-1 text-emerald-700 dark:text-emerald-400">${p.badge}</span>
               <span class="text-warm">${p.date}</span>
             </div>
-            <h3 class="font-display mt-4 text-lg sm:text-xl font-bold">${p.title}</h3>
-            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">${p.summary}</p>
+
+            <h3 onclick="openProjectModal('${p.id}')" class="font-display mt-3.5 cursor-pointer text-lg sm:text-xl font-bold hover:text-accent transition-colors">${p.title}</h3>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">${p.summary}</p>
+
             <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
               ${p.tech.map(t => `<span class="rounded-md bg-zinc-100 px-2.5 py-1 text-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300">${t}</span>`).join('')}
             </div>
           </div>
 
-          <div class="mt-6 flex items-center gap-4 border-t border-zinc-200 pt-4 font-mono text-xs dark:border-zinc-800">
-            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-zinc-600 hover:text-accent dark:text-zinc-400 transition">
-              <i class="fa-brands fa-github"></i> GitHub Repo
+          <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-zinc-200 pt-4 font-mono text-xs dark:border-zinc-800">
+            ${p.live ? `
+              <a href="${p.live}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 font-semibold text-zinc-950 transition hover:bg-emerald-400">
+                Live Demo <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            ` : ''}
+            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-3.5 py-1.5 text-zinc-700 hover:border-accent hover:text-accent dark:border-zinc-700 dark:text-zinc-300 transition">
+              <i class="fa-brands fa-github"></i> GitHub
             </a>
-            ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-1.5 font-semibold text-warm hover:underline">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+            <button onclick="openProjectModal('${p.id}')" class="ml-auto inline-flex items-center gap-1 text-zinc-500 hover:text-warm transition">
+              Highlights <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
           </div>
         </article>
       `).join('');
